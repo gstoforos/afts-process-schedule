@@ -7922,6 +7922,7 @@ document.addEventListener("DOMContentLoaded", () => {
 #afts-site-hd button{width:auto;min-height:0;border-radius:0}
 #afts-site-ft{display:block;gap:normal;flex-wrap:nowrap}
 #afts-site-hd{color:#000}
+body > #afts-site-hd,body > #afts-site-ft{flex:0 0 auto;margin:0}
 /* inside another page (a Wix box) that page already has its header and footer */
 html.afts-boxed #afts-site-hd,html.afts-boxed #afts-site-ft{display:none}
 @media print{#afts-site-hd,#afts-site-ft{display:none}}
@@ -8073,6 +8074,17 @@ html.afts-boxed #afts-site-hd,html.afts-boxed #afts-site-ft{display:none}
   var m = ft.querySelector('.af-mail');
   m.href = 'mailto:' + m.getAttribute('data-p') + '@' + m.getAttribute('data-d');
   ft.querySelector('[data-afts-year]').textContent = String(new Date().getFullYear());
+  /* signed in: the header goes above the program and the footer below it; at the sign-in they go back into its layer */
+  var gate = document.getElementById('lic_gate');
+  function place(){
+    var shut = getComputedStyle(gate).display === 'none', home = shut ? document.body : gate;
+    if(hd.parentNode === home) return;
+    hd.classList.remove('open'); menu.setAttribute('aria-expanded', 'false');
+    home.insertBefore(hd, home.firstChild); home.appendChild(ft);
+  }
+  new MutationObserver(place).observe(gate, {attributes:true});
+  new MutationObserver(place).observe(document.body, {attributes:true, attributeFilter:['class']});
+  document.addEventListener('DOMContentLoaded', place); window.addEventListener('load', place); place();
 })();
 </script>
 </body>
