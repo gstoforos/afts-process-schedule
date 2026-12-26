@@ -1859,15 +1859,15 @@ function licCall(params, done){
 
     el.src = GATE_URL + "?" + q.join("&");
     el.onerror = function(){
-      settle({ ok:false, message:"Could not reach the licence server. Check your connection and try again." });
+      settle({ ok:false, message:"Could not reach the license server. Check your connection and try again." });
     };
     (document.head || document.documentElement).appendChild(el);
 
     setTimeout(function(){
-      settle({ ok:false, message:"The licence server did not answer. Try again in a moment." });
+      settle({ ok:false, message:"The license server did not answer. Try again in a moment." });
     }, 25000);
   } catch(err){
-    try { done({ ok:false, message:"Could not contact the licence server." }); } catch(e){}
+    try { done({ ok:false, message:"Could not contact the license server." }); } catch(e){}
   }
 }
 
@@ -7129,7 +7129,7 @@ function expireSession(){
   paintLic(); paintSession(); render();
   banner("warn", "<b>The four hours are up.</b> Everything on this page stays as it is and the engine keeps answering &mdash; "
     + "what has closed is issuing: no record, no process letter, no method, no case file, nothing prints or downloads. "
-    + "Start another use on <a href=\"https://www.advfood.tech/process-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">advfood.tech</a> to re-open them.");
+    + "Start another use on <a href=\"https://www.advfood.tech/food-tech-programs\" target=\"_blank\" rel=\"noopener noreferrer\">advfood.tech</a> to re-open them.");
 }
 
 
@@ -7205,7 +7205,7 @@ function licActivate(){
 
   if (!name.trim())  return licShowGate("Enter the first and last name used at checkout.");
   if (!email.trim()) return licShowGate("Enter the email used at checkout.");
-  if (!token.trim()) return licShowGate("Enter your licence token.");
+  if (!token.trim()) return licShowGate("Enter your license token.");
 
   if (btn){ btn.disabled = true; btn.textContent = "Checking\u2026"; }
   licShowGate("", false);
@@ -7233,7 +7233,7 @@ function licCheck(){
   var email = (document.getElementById("lic_email") || {}).value || "";
   var token = (document.getElementById("lic_token") || {}).value || "";
 
-  if (!token.trim()) return licShowGate("Enter your licence token first \u2014 checking costs nothing.");
+  if (!token.trim()) return licShowGate("Enter your license token first \u2014 checking costs nothing.");
 
   if (btn){ btn.disabled = true; btn.textContent = "Checking\u2026"; }
   licCall({ action:"check", name:name.trim(), email:email.trim(), token:token.trim() },
@@ -7805,7 +7805,161 @@ document.addEventListener("DOMContentLoaded", () => {
   border-radius:20px;font-family:inherit;font-size:.74rem;padding:4px 11px;cursor:pointer}
 .authadd:hover{border-style:solid;color:var(--text)}
 </style>
+<!-- AFTS website header and footer on the sign-in: styles (the same as the live site) -->
+<style>
+#afts-site-hd,#afts-site-ft{--k:#111111;--or:#E8601A;--bd:#E4E4E0;--mu:#6F6F68;--off:#F7F7F5;--sil:#D8DDE6;
+  --side:max(5vw,calc((100vw - 2600px) / 2));--r:16px;font-size:var(--r);line-height:1.5;
+  font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased;position:relative;text-align:left;}
+#afts-site-hd *,#afts-site-ft *{box-sizing:border-box;font-family:inherit;margin:0;padding:0;letter-spacing:normal;line-height:inherit;}
+#afts-site-hd a,#afts-site-ft a{text-decoration:none;}
+#afts-site-hd button{font:inherit;background:none;border:0;cursor:pointer;color:inherit;}
+@media (min-width:1101px){#afts-site-hd,#afts-site-ft{--r:clamp(16px,calc(9.8px + .451vw),23px);}}
+
+/* ---------- header ---------- */
+#afts-site-hd{background:#fff;border-bottom:1px solid var(--bd);z-index:60;}
+#afts-site-hd .ah-in{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:3vw;align-items:center;padding:1.05em var(--side);}
+#afts-site-hd .ah-logo{grid-row:1 / 3;display:block;line-height:0;}
+#afts-site-hd .ah-logo img{width:12.6em;height:auto;display:block;}
+#afts-site-hd .ah-nav{grid-column:2;grid-row:1;display:flex;justify-content:flex-end;align-items:center;gap:.15em;flex-wrap:nowrap;}
+#afts-site-hd .ah-nav a{font-size:.82em;font-weight:500;color:var(--mu);padding:.42em .62em;border-radius:5px;white-space:nowrap;transition:background .2s,color .2s;}
+#afts-site-hd .ah-nav a:hover{color:var(--k);background:var(--off);}
+#afts-site-hd .ah-nav a.on{background:var(--k);color:#fff;font-weight:600;}
+#afts-site-hd .ah-login{display:inline-flex;align-items:center;gap:.4em;font-size:.82em;font-weight:600;color:var(--k);
+  margin-left:.6em;padding:.42em .2em .42em .9em;border-left:1px solid var(--bd);white-space:nowrap;}
+#afts-site-hd .ah-login svg{width:1.15em;height:1.15em;}
+#afts-site-hd .ah-login:hover{color:var(--or);}
+#afts-site-hd .ah-cta{grid-column:2;grid-row:2;display:flex;justify-content:flex-end;flex-wrap:nowrap;gap:.55em;padding-top:.75em;}
+#afts-site-hd .ah-cta a{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-size:.82em;font-weight:600;
+  padding:.5em 1.05em;border-radius:6px;white-space:nowrap;border:1.5px solid transparent;transition:all .2s;}
+#afts-site-hd .ah-cta a.b-main{background:var(--k);color:#fff;border-color:var(--k);}
+#afts-site-hd .ah-cta a.b-main:hover{background:var(--or);border-color:var(--or);}
+#afts-site-hd .ah-cta a.b-ic{background:var(--sil);color:var(--k);border-color:#B8BEC8;}
+#afts-site-hd .ah-cta a.b-ic:hover{background:var(--k);border-color:var(--k);color:var(--sil);}
+#afts-site-hd .ah-cta a.b-ic .new{font-family:'DM Mono',monospace;font-size:.7em;letter-spacing:.08em;text-transform:uppercase;color:var(--sil);background:var(--k);padding:.15em .6em;border-radius:10px;}
+#afts-site-hd .ah-cta a.b-ic:hover .new{background:var(--sil);color:var(--k);}
+#afts-site-hd .ah-cta a.b-line{background:#fff;color:var(--k);border-color:var(--k);}
+#afts-site-hd .ah-cta a.b-line:hover{background:var(--k);color:#fff;}
+#afts-site-hd .ah-cta a.b-soft{background:#fff;color:var(--k);border-color:var(--bd);}
+#afts-site-hd .ah-cta a.b-soft:hover{border-color:var(--or);color:var(--or);}
+#afts-site-hd .ah-menu{display:none;}
+#afts-site-hd .ah-panel{display:none;}
+@media (min-width:1101px) and (max-width:1519px){
+  #afts-site-hd .ah-logo img{width:11.2em;}
+  #afts-site-hd .ah-nav a,#afts-site-hd .ah-login{font-size:.76em;padding:.4em .48em;}
+  #afts-site-hd .ah-login{padding-left:.8em;}
+  #afts-site-hd .ah-cta a{font-size:.76em;padding:.45em .85em;}}
+@media (min-width:1101px) and (max-width:1279px){
+  #afts-site-hd .ah-logo img{width:10em;}
+  #afts-site-hd .ah-nav a,#afts-site-hd .ah-login{font-size:.72em;padding:.38em .38em;}
+  #afts-site-hd .ah-cta a{font-size:.72em;padding:.42em .7em;}}
+
+/* phones and tablets: logo + Menu; the menu opens below */
+@media (max-width:1100px){
+  #afts-site-hd .ah-in{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;}
+  #afts-site-hd .ah-logo img{width:150px;}
+  #afts-site-hd .ah-in > .ah-nav,#afts-site-hd .ah-in > .ah-cta{display:none;}
+  #afts-site-hd .ah-menu{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--k);
+    border:1.5px solid var(--k);border-radius:6px;padding:7px 12px;}
+  #afts-site-hd .ah-menu i{display:block;width:16px;height:2px;background:currentColor;position:relative;}
+  #afts-site-hd .ah-menu i:before,#afts-site-hd .ah-menu i:after{content:"";position:absolute;left:0;width:16px;height:2px;background:currentColor;transition:transform .2s;}
+  #afts-site-hd .ah-menu i:before{top:-5px;}
+  #afts-site-hd .ah-menu i:after{top:5px;}
+  #afts-site-hd.open .ah-menu{background:var(--k);color:#fff;}
+  #afts-site-hd.open .ah-menu i{background:transparent;}
+  #afts-site-hd.open .ah-menu i:before{transform:translateY(5px) rotate(45deg);}
+  #afts-site-hd.open .ah-menu i:after{transform:translateY(-5px) rotate(-45deg);}
+  #afts-site-hd.open .ah-panel{display:block;border-top:1px solid var(--bd);padding:12px 16px 18px;background:#fff;}
+  #afts-site-hd .ah-panel .ah-nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+  #afts-site-hd .ah-panel .ah-nav a{font-size:14px;padding:10px 12px;background:var(--off);border:1px solid var(--bd);border-radius:8px;color:var(--k);white-space:normal;}
+  #afts-site-hd .ah-panel .ah-nav a.on{background:var(--k);border-color:var(--k);color:#fff;}
+  #afts-site-hd .ah-panel .ah-cta{display:grid;grid-template-columns:1fr;gap:8px;padding-top:12px;}
+  #afts-site-hd .ah-panel .ah-cta a{font-size:14px;padding:11px 14px;min-height:44px;}
+  #afts-site-hd .ah-panel .ah-login{display:flex;justify-content:center;margin:12px 0 0;padding:10px;border:0;border-top:1px solid var(--bd);font-size:14px;width:100%;}}
+@media (min-width:600px) and (max-width:1100px){
+  #afts-site-hd .ah-in{padding:14px 32px;}
+  #afts-site-hd .ah-logo img{width:180px;}
+  #afts-site-hd.open .ah-panel{padding:14px 32px 22px;}
+  #afts-site-hd .ah-panel .ah-nav{grid-template-columns:repeat(4,1fr);}
+  #afts-site-hd .ah-panel .ah-cta{grid-template-columns:1fr 1fr;}}
+
+/* ---------- footer ---------- */
+#afts-site-ft{background:#0E0E0E;color:rgba(255,255,255,.62);padding:4em var(--side) 2em;overflow:hidden;
+  margin-top:-2px;z-index:1;}  /* covers the last pixel of a page box, so no light line shows above the footer */
+#afts-site-ft:before{content:"";position:absolute;right:-10%;top:-40%;width:55%;height:120%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(232,96,26,.16),rgba(232,96,26,0));}
+#afts-site-ft .af-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:5vw;margin-bottom:3em;}
+#afts-site-ft .af-brand{display:flex;align-items:center;gap:.8em;margin-bottom:1.1em;}
+#afts-site-ft .af-brand img{width:3em;height:3em;object-fit:contain;border-radius:4px;flex:0 0 auto;}
+#afts-site-ft .af-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05em;line-height:1.12;color:#fff;}
+#afts-site-ft .af-name small{display:block;font-family:'DM Sans',sans-serif;font-weight:400;font-size:.72em;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:.2em;}
+#afts-site-ft .af-desc{font-size:.95em;line-height:1.65;max-width:26em;margin-bottom:1.2em;}
+#afts-site-ft .af-mail{display:inline-block;font-family:'DM Mono',monospace;font-size:.92em;color:#fff;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:.1em;}
+#afts-site-ft .af-mail:before{content:attr(data-p) "\0040" attr(data-d);}
+#afts-site-ft .af-mail:hover{color:var(--or);border-color:var(--or);}
+#afts-site-ft .af-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2em;}
+#afts-site-ft .af-col h5{font-family:'DM Mono',monospace;font-weight:400;font-size:.7em;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:1.1em;}
+#afts-site-ft .af-col a{display:block;font-size:.92em;color:rgba(255,255,255,.62);margin-bottom:.6em;transition:color .2s;}
+#afts-site-ft .af-col a:hover{color:#fff;}
+#afts-site-ft .af-bot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:1em;flex-wrap:wrap;
+  padding-top:1.4em;border-top:1px solid rgba(255,255,255,.1);font-size:.8em;color:rgba(255,255,255,.38);}
+#afts-site-ft .af-bot nav{display:flex;align-items:center;gap:1.2em;}
+#afts-site-ft .af-bot a{color:rgba(255,255,255,.55);}
+#afts-site-ft .af-bot a:hover{color:#fff;}
+#afts-site-ft .af-in{border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:.4em .9em;color:#fff !important;font-weight:600;}
+#afts-site-ft .af-in:hover{border-color:var(--or);}
+/* the search-engine text of each page: small print at the very bottom (Wix leaves it out on phones) */
+#afts-site-ft .af-seo{position:relative;margin:1.6em 0 0;font-size:.72em;line-height:1.6;color:rgba(255,255,255,.3);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.afts-seo-src{display:none !important;}
+@media (max-width:767px){#afts-site-ft .af-seo{display:none;}}
+@media (max-width:1100px){
+  #afts-site-ft{padding:40px 20px 24px;font-size:15px;}
+  #afts-site-ft .af-grid{grid-template-columns:1fr;gap:28px;margin-bottom:28px;}
+  #afts-site-ft .af-cols{grid-template-columns:1fr 1fr;gap:22px 18px;}
+  #afts-site-ft .af-bot{flex-direction:column;align-items:flex-start;}}
+@media (min-width:600px) and (max-width:1100px){#afts-site-ft{padding:48px 32px 28px;}#afts-site-ft .af-cols{grid-template-columns:repeat(3,1fr);}}
+/* the program's own rules for buttons and footers stay off ours */
+#afts-site-hd button{width:auto;min-height:0;border-radius:0}
+#afts-site-ft{display:block;gap:normal;flex-wrap:nowrap}
+#afts-site-hd{color:#000}
+/* inside another page (a Wix box) that page already has its header and footer */
+html.afts-boxed #afts-site-hd,html.afts-boxed #afts-site-ft{display:none}
+@media print{#afts-site-hd,#afts-site-ft{display:none}}
+/* the sign-in layer: header on top, card in the middle, footer at the end, one scroll bar */
+#lic_gate{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0}
+#lic_gate > *{flex:0 0 auto}
+#lic_gate > .licgate-card{margin:auto;width:calc(100% - 44px)}
+#lic_gate > #afts-site-hd{margin-bottom:clamp(22px,4vw,56px)}
+#lic_gate > #afts-site-ft{margin-top:clamp(22px,4vw,56px)}
+</style>
 <div class="licgate" id="lic_gate" style="display:none">
+<header id="afts-site-hd">
+  <div class="ah-in">
+    <a class="ah-logo" href="https://www.advfood.tech" aria-label="Advanced Food-Tech Solutions, home"><img src="https://static.wixstatic.com/media/2f8d35_27592686e0bb4989adb152b48dc18d5f~mv2.jpg/v1/crop/x_93,y_26,w_412,h_114/fill/w_440,h_122,al_c,q_90/afts-logo.jpg" width="440" height="122" alt="Advanced Food-Tech Solutions"/></a>
+    <nav class="ah-nav" aria-label="Main">
+      <a href="https://www.advfood.tech">Home</a>
+      <a href="https://www.advfood.tech/advthermalogic">AdvThermaLogic</a>
+      <a href="https://www.advfood.tech/fsis-home">Food Safety Intelligence</a>
+      <a href="https://www.advfood.tech/services-consulting">Services</a>
+      <a href="https://www.advfood.tech/news">News</a>
+      <a href="https://www.advfood.tech/partners">Portfolio</a>
+      <a href="https://www.advfood.tech/e-courses">Courses</a>
+      <a href="https://www.advfood.tech/seminar">Seminar</a>
+      <a href="https://www.advfood.tech/food-tech-programs">Programs</a>
+      <a href="https://www.advfood.tech/blog">Blog</a>
+      <a href="https://www.advfood.tech/contact">Contact</a>
+      <button type="button" class="ah-login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>My account</span></button>
+    </nav>
+    <div class="ah-cta">
+      <a class="b-main" href="https://www.advfood.tech/advthermalogic">Get AdvThermaLogic</a>
+      <a class="b-ic" href="https://www.advfood.tech/advthermalogic-incontainer"><span class="new">New</span>In-Container &middot; Order &rarr;</a>
+      <a class="b-line" href="https://www.advfood.tech/fsis-recalls">Access FSIS Platform &rarr;</a>
+      <a class="b-soft" href="https://www.advfood.tech/afts-library">F-Value Library &rarr;</a>
+    </div>
+    <button type="button" class="ah-menu" aria-expanded="false" aria-controls="afts-site-panel"><i></i>Menu</button>
+  </div>
+  <div class="ah-panel" id="afts-site-panel"></div>
+</header>
   <div class="licgate-card">
     <div class="licgate-brand">Advanced Food-Tech Solutions</div>
     <h2>Process Schedule</h2>
@@ -7827,7 +7981,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
     <label><span class="lbl">Email used at checkout</span>
       <input id="lic_email" type="email" autocomplete="email" spellcheck="false" placeholder="Email used at checkout"></label>
-    <label><span class="lbl">Licence token</span>
+    <label><span class="lbl">License token</span>
       <input id="lic_token" type="text" spellcheck="false" autocapitalize="characters" placeholder="APS-XXXX-XXXX-XXXX"></label>
 
     <button id="lic_go" type="button">Start session</button>
@@ -7857,10 +8011,69 @@ document.addEventListener("DOMContentLoaded", () => {
       A use is spent when a session <b>starts</b>, and it runs for four hours.
       Come back inside those hours and the same session resumes &mdash; nothing
       further is spent. Unused uses do not expire.<br><br>
-      No token? <a href="https://www.advfood.tech/process-schedule" target="_blank" rel="noopener noreferrer">advfood.tech</a>
+      No token? <a href="https://www.advfood.tech/food-tech-programs" target="_blank" rel="noopener noreferrer">advfood.tech</a>
       &nbsp;&middot;&nbsp; <a href="mailto:info@advfood.tech">info@advfood.tech</a>
     </div>
   </div>
+<footer id="afts-site-ft">
+  <div class="af-grid">
+    <div>
+      <div class="af-brand"><img src="data:image/jpeg;base64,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" alt=""/><div class="af-name">Advanced<br/>Food-Tech<small>Solutions</small></div></div>
+      <p class="af-desc">Technical and consulting services for the food and beverage industry &mdash; thermal processing, food safety, engineering and digital tools.</p>
+      <a class="af-mail" data-p="info" data-d="advfood.tech" href="https://www.advfood.tech/contact"></a>
+    </div>
+    <div class="af-cols">
+      <div class="af-col"><h5>Software</h5>
+        <a href="https://www.advfood.tech/advthermalogic">AdvThermaLogic</a>
+        <a href="https://www.advfood.tech/advthermalogic-pro">Aseptic Edition</a>
+        <a href="https://www.advfood.tech/advthermalogic-incontainer">In-Container Edition</a>
+        <a href="https://www.advfood.tech/afts-library">F-Value Library</a>
+        <a href="https://www.advfood.tech/fsis-home">Food Safety Intelligence</a>
+      </div>
+      <div class="af-col"><h5>Services</h5>
+        <a href="https://www.advfood.tech/services-consulting">Consulting</a>
+        <a href="https://www.advfood.tech/services-consulting">Validation Studies</a>
+        <a href="https://www.advfood.tech/services-consulting">Audits / HACCP</a>
+        <a href="https://www.advfood.tech/e-courses">Training &amp; Courses</a>
+        <a href="https://www.advfood.tech/seminar">Seminar</a>
+        <a href="https://www.advfood.tech/microthermics">MicroThermics</a>
+      </div>
+      <div class="af-col"><h5>Company</h5>
+        <a href="https://www.advfood.tech/about">About</a>
+        <a href="https://www.advfood.tech/partners">Portfolio</a>
+        <a href="https://www.advfood.tech/news">News</a>
+        <a href="https://www.advfood.tech/recalls-news">Recalls &amp; Alerts</a>
+        <a href="https://www.advfood.tech/blog">Blog</a>
+        <a href="https://www.advfood.tech/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="af-bot">
+    <div>&copy; <span data-afts-year>2026</span> Advanced Food-Tech Solutions &middot; Athens, Greece</div>
+    <nav><a href="https://www.advfood.tech/privacy">Privacy</a><a class="af-in" href="https://www.linkedin.com/company/advanced-food-tech/" target="_blank" rel="noopener">in&nbsp; LinkedIn</a></nav>
+  </div>
+</footer>
 </div>
+<script>
+/* AFTS website header and footer on the sign-in: phone menu, account button, email link, year */
+(function(){
+  try{ if(window.self !== window.top) document.documentElement.classList.add('afts-boxed'); }
+  catch(e){ document.documentElement.classList.add('afts-boxed'); }
+  var hd = document.getElementById('afts-site-hd'), ft = document.getElementById('afts-site-ft');
+  if(!hd || !ft) return;
+  var panel = hd.querySelector('.ah-panel'), menu = hd.querySelector('.ah-menu');
+  panel.appendChild(hd.querySelector('.ah-in > .ah-nav').cloneNode(true));
+  panel.appendChild(hd.querySelector('.ah-in > .ah-cta').cloneNode(true));
+  menu.addEventListener('click', function(){
+    var o = hd.classList.toggle('open'); menu.setAttribute('aria-expanded', o ? 'true' : 'false');
+  });
+  hd.addEventListener('click', function(e){
+    if(e.target.closest('.ah-login')) location.href = 'https://www.advfood.tech/my-account';
+  });
+  var m = ft.querySelector('.af-mail');
+  m.href = 'mailto:' + m.getAttribute('data-p') + '@' + m.getAttribute('data-d');
+  ft.querySelector('[data-afts-year]').textContent = String(new Date().getFullYear());
+})();
+</script>
 </body>
 </html>
