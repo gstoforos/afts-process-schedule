@@ -2654,29 +2654,47 @@ function inputVector(over){
   return over ? Object.assign(v, over) : v;
 }
 
-/* The number boxes in use, in the order of the form: the name in the message
-   and what was typed. A box that is off, locked by F₀ or set to "Unknown" is
+/* The number boxes in use, in the order of the form: the name in the message,
+   what was typed, and what it has to be: above zero, a percent, or a
+   temperature. A box that is off, locked by F₀ or set to "Unknown" is
    not read, so what stands in it stops nothing. */
 function boxesInUse(){
-  const b = [["Flow Rate (Q)", S.in.Q]];
-  if (flowRhoPanelShown() && !S.flowRho.locked) b.push(["Density for kg/h (ρ for Q)", S.flowRho.v]);
-  b.push(["Tube Length (L)", S.in.L], ["Internal Diameter (ID)", S.in.D], ["F-value", S.in.F]);
-  if (!S.fo) b.push(["Reference Temp (Tref)", S.in.Tref], ["z-value", S.in.z]);
-  if (S.sys === "Direct Steam System") b.push(["CFthermal (%)", S.cf.thermalDirect], ["CFsteam (%)", S.cf.steam]);
-  else if (S.cf.indOn) b.push(["CFthermal (%)", S.cf.thermalInd]);
+  const b = [["Flow Rate (Q)", S.in.Q, "above"]];
+  if (flowRhoPanelShown() && !S.flowRho.locked) b.push([RHO_BOX, S.flowRho.v, "above"]);
+  b.push(["Tube Length (L)", S.in.L, "above"], ["Internal Diameter (ID)", S.in.D, "above"], ["F-value", S.in.F, "above"]);
+  if (!S.fo) b.push(["Reference Temp (Tref)", S.in.Tref, "temp"], ["z-value", S.in.z, "above"]);
+  if (S.sys === "Direct Steam System") b.push(["CFthermal (%)", S.cf.thermalDirect, "percent"], ["CFsteam (%)", S.cf.steam, "percent"]);
+  else if (S.cf.indOn) b.push(["CFthermal (%)", S.cf.thermalInd, "percent"]);
   if (S.re.on){
-    if (!S.re.rhoLocked) b.push(["Density (ρ)", S.re.rho]);
-    if (!S.re.muLocked)  b.push(["Viscosity (μ)", S.re.mu]);
-    b.push(["Critical Re", S.re.crit]);
+    if (!S.re.rhoLocked) b.push(["Density (ρ)", S.re.rho, "above"]);
+    if (!S.re.muLocked)  b.push(["Viscosity (μ)", S.re.mu, "above"]);
+    b.push(["Critical Re", S.re.crit, "above"]);
   }
   return b;
 }
+const RHO_BOX = "Density for kg/h (ρ for Q)";
+const ABS_ZERO_C = -273.15;
+/* The refusals of AdvThermaLogic Pro, in its words. An entry was worked before
+   as if it were something else: steam "abc" as 0 %, a density of 0 as no hold. */
 function entryFault(){
-  for (const [name, v] of boxesInUse()){
+  const boxes = boxesInUse();
+  for (const [name, v] of boxes){
     const why = numFault(name, v);
     if (why) return why;
   }
+  for (const [name, v, rule] of boxes){
+    const x = num(v);
+    if (x === null) continue;                       /* empty: asked for by name */
+    if (rule === "above" && !(x > 0)) return `${name} must be > 0.`;
+    if (rule === "temp" && toC(x, S.in.Tref_u) < ABS_ZERO_C - 1e-9)
+      return `${name} is below absolute zero (${S.in.Tref_u === "°F" ? "-459.67 °F" : "-273.15 °C"}).`;
+  }
   return "";
+}
+/* Boxes in use beyond the six that stand empty. No expansion is typed as 0. */
+function emptyInUse(){
+  return boxesInUse().filter(b => (b[2] === "percent" || b[0] === RHO_BOX) && num(b[1]) === null)
+    .map(b => b[2] === "percent" ? `${b[0]} (type 0 for none)` : b[0]);
 }
 
 /* Has the user asked for an answer, and is there one? Every display path goes
@@ -2690,7 +2708,7 @@ function analyse(){
     checks: [], verdict: { state:"none", why:[] }, notes: [],
   };
 
-  /* A BOX THAT IS FILLED AND CANNOT BE READ IS NAMED FIRST. Left to the list
+  /* A BOX THAT IS FILLED AND CANNOT BE USED IS NAMED FIRST. Left to the list
      below it would be called missing, or be worked as zero. */
   const fault = entryFault();
   if (fault){
@@ -2704,6 +2722,7 @@ function analyse(){
   /* When Fo is ticked the module supplies Tref and z itself, so blank fields
      there are not missing inputs. */
   if (S.fo) out.missing = out.missing.filter(l => l !== "Reference Temp (Tref):" && l !== "z-value:");
+  out.missing.push(...emptyInUse());
 
   if (out.missing.length){
     out.empty = true;
@@ -2756,6 +2775,14 @@ function analyse(){
   const r = core(v);
   if (r.err){
     out.err = r.err;
+    out.checks = buildChecks(out);
+    out.verdict = rollUp(out);
+    return out;
+  }
+  /* and an answer that is no temperature is not given */
+  if (!(r.co.T_C >= ABS_ZERO_C)) out.err = "The required temperature comes out below absolute zero. Check the F-value, the flow rate, the tube and z.";
+  else if (r.co.T_preheater_C !== null && !(r.co.T_preheater_C >= ABS_ZERO_C)) out.err = "The preheater temperature comes out below absolute zero. Check CFsteam (%).";
+  if (out.err){
     out.checks = buildChecks(out);
     out.verdict = rollUp(out);
     return out;
