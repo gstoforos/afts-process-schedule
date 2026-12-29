@@ -1759,7 +1759,7 @@ M1520 2510 c-286 -74 -514 -300 -592 -586 -30 -112 -30 -306 1 -418 74 -274
    own numbers, which is the honest way to demo a process-authority tool:
    everything the buyer sees computed is computed by the code they are buying. */
 const BUILD   = "full";          /* "full" | "preview" */
-const VERSION = "5.24.0";
+const VERSION = "5.24.1";
 
 /* ── WHERE THIS COPY IS ALLOWED TO RUN ────────────────────────────────────
    Identical arrangement to the SIP Validator. The paywall is Wix's, not this
@@ -7014,7 +7014,7 @@ function reportHTML(){
     ${co.regimeBasis === "reynolds"
       ? `<p>The regime was determined from the Reynolds number. With a density of ${fmt(co.rho,1)} kg/m³ and a viscosity of ${fmt(co.mu,5)} Pa·s, the Reynolds number at the operating flow is <b>${fmt(co.Re,0)}</b>, against a critical Reynolds number of ${fmt(co.Re_crit,0)} — placing the flow in the ${esc(co.regime.toLowerCase())} regime. The Reynolds number is computed on the <b>uncorrected</b> flow rate: expansion corrections raise the hold-tube flow, and using the raised figure would push a borderline case towards turbulent, which is the regime that awards the longer residence time. The lower figure is the conservative one and is the one used.</p>`
       : `<p>No Reynolds number was computed for this schedule; the regime was ${esc(co.regime.toLowerCase())} by selection. ${co.regime === "Turbulent"
-          ? `This is recorded as an assumption and not as a determination. Turbulent flow awards a factor of 1.2 against the laminar 2.0, which lengthens the credited residence time and lowers the required exit temperature — the favourable direction. The basis on which the regime was established must be stated before this record is issued.`
+          ? `This is recorded as an assumption and not as a determination. Turbulent flow awards a factor of 1.2 against the laminar 2.0, which lengthens the credited residence time and lowers the required exit temperature — the favourable direction. The basis on which the regime was established must be stated with this record.`
           : `Laminar is the conservative branch: it awards the shortest credited residence time and therefore the highest required temperature, so the schedule is not overstated by the assumption. It is nonetheless recorded as an assumption.`}</p>`}
     <p>The critical Reynolds number of ${fmt(co.Re_crit ?? RE_CRIT_DEFAULT, 0)} is this study's own value. No food-safety regulation prescribes one, and it is stated here so that it can be reviewed.</p>
 
