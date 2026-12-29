@@ -3966,7 +3966,7 @@ function renderRail(){
      "Preview" here would tell someone who has paid that their data is gone. */
   const lockNote = isExpired() ?
     `<div class="banner warn" style="margin-bottom:9px"><div><b>This session has ended.</b> The form is still yours and the engine still answers &mdash; the record, the process letter, the method and the case file are closed until you start another use.</div></div>` :
-    can("data") ? "" :
+    can("data") || isLocked() ? "" :
     `<div class="banner warn" style="margin-bottom:9px"><div><b>Preview.</b> The inputs are fixed on the worked example. A licence points the same engine at your own numbers and prints the record.</div></div>`;
 
   /* The two groups whose bodies are built here rather than by renderForm(). */
@@ -4509,6 +4509,7 @@ const QcorHead = `Corrected Flow Rate in Hold Tube (${QU})`;
 /* _copy_table_tsv — headers on one line, values on the next, tab separated,
    which is what pastes straight into a spreadsheet or a process letter. */
 function copySchedTSV(){
+  if (!can("data")){ openLic("buy"); return; }
   if (!shown()){ alert("Please press ‘Calculate Process’ first."); return; }
   const c = schedCells();
   /* EVERY ROW, not the first one. The table is the point of the copy, and a
@@ -7343,10 +7344,14 @@ function isLocked(){  return S.lic.tier === "locked";  }
    recognise - a stale cache, a typo, a string set from the console - falls
    to the form and nothing else. The old shape fell THROUGH to "return true",
    which means deleting the trial tier on its own would have promoted every
-   unknown tier to a full licence. */
+   unknown tier to a full licence.
+
+   "LOCKED" HAS NOTHING, THE FORM INCLUDED. Behind the sign-in sheet the form
+   still answered to the Tab key: six boxes, Calculate and Copy gave a whole
+   schedule without a token. */
 function can(feature){
-  if (S.lic.tier !== "full") return feature === "data";
-  return true;
+  if (S.lic.tier === "full") return true;
+  return feature === "data" && S.lic.tier !== "locked";
 }
 
 /* ── THE FOUR HOURS ───────────────────────────────────────────────────────
@@ -7433,9 +7438,16 @@ function licTypedName(){
   return (f + " " + l).trim();
 }
 
+/* While the sheet is up nothing under it takes a click, a key or the cursor. */
+function pageInert(on){
+  [].forEach.call(document.body.children, function(el){
+    if (el.id !== "lic_gate" && el.tagName !== "SCRIPT" && el.tagName !== "STYLE") el.inert = on;
+  });
+}
+
 function licShowGate(msg, isError){
   var g = document.getElementById("lic_gate");
-  if (g) g.style.display = "flex";
+  if (g) { g.style.display = "flex"; pageInert(true); }
   var e = document.getElementById("lic_err");
   if (e && msg !== undefined) {
     e.textContent = msg || "";
@@ -7448,6 +7460,7 @@ function licShowGate(msg, isError){
 function licHideGate(){
   var g = document.getElementById("lic_gate");
   if (g) g.style.display = "none";
+  pageInert(false);
 }
 
 /* Everything that happens once a session is live, in one place, so the path
@@ -7466,7 +7479,7 @@ function licApply(res, email){
   S.lic.exp  = res.exp;
   licHideGate();
   paintLic(); paintSession(); startSessionClock();
-  renderRail(); render();
+  bindMeta(); renderRail(); render();
   if (PING_TIMER) clearInterval(PING_TIMER);
   PING_TIMER = setInterval(sessionPing, 300000);
   sessionPing();
@@ -7585,7 +7598,7 @@ function licBoot(){
         } else if (res && (res.code === "EXPIRED" || res.code === "REVOKED" || res.code === "UNKNOWN")) {
           licForget();
           S.lic.tier = "locked";
-          paintLic(); paintSession(); render();
+          paintLic(); paintSession(); bindMeta(); renderRail(); render();
           licShowGate(res.message || "That session is no longer open.");
         }
         /* Anything else — server unreachable, a timeout — is left alone. A
@@ -7595,7 +7608,11 @@ function licBoot(){
     return;
   }
 
+  /* A session that ran out before this page was opened has no form to keep:
+     it starts as any visitor does. */
   licForget();
+  S.lic.tier = "locked";
+  paintLic(); bindMeta(); renderRail();
   licShowGate("");
 }
 
