@@ -7152,7 +7152,7 @@ function reportTables(){
     <h3>Table 1. The scheduled process</h3>
     <table class="sched"><thead><tr>${c1.head.map(x=>`<th>${x}</th>`).join("")}</tr></thead>
       <tbody>${c1.rows.map(r => `<tr>${r.cells.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>
-    <div class="note"><i>${esc(regimeNote(co))}</i>${a.notes.map(n=>`<br/><i>${esc(n)}</i>`).join("")}</div>
+    <div class="note"><i>${esc(regimeNote(co))}</i>${a.notes.map(n=>`<br/><i>${n}</i>`).join("")}</div>
     <div class="note">Temperatures are rounded <b>up</b> to a whole ${esc(TU)}: they are required minima. The unrounded exit temperature is ${fmt(co.T_C,3)} °C.</div>
 
     <h3>Table 2. Calculation trace</h3>
