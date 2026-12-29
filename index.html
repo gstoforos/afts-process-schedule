@@ -2546,19 +2546,24 @@ function core(v){
    already in laminar flow the flow below which it becomes laminar is noise.
    The ρ, μ and Re_crit fallbacks are the module's — 997, 0.001 and 4000 —
    which is what makes the sentence printable even when the Reynolds box was
-   never ticked and the regime was chosen by hand. */
+   never ticked and the regime was chosen by hand. A limit worked with water
+   says so: it is not a property of the product. */
 function turbulenceWarning(ci, co){
   if (!co || co.regime !== "Turbulent") return "";
   const D_si = co.D_si;
   if (!(D_si > 0)) return "";
   const A = Math.PI * D_si * D_si / 4.0;
-  const rho     = isNum(co.rho)     && co.rho     > 0 ? co.rho     : 997.0;
-  const mu      = isNum(co.mu)      && co.mu      > 0 ? co.mu      : 0.001;
+  const rho     = isNum(co.rho)     && co.rho     > 0 ? co.rho     : UNKNOWN.rho.v;
+  const mu      = isNum(co.mu)      && co.mu      > 0 ? co.mu      : UNKNOWN.mu.v;
+  const water   = [];
+  if (!(isNum(co.rho) && co.rho > 0) || S.re.rhoLocked) water.push(`${rho} kg/m³`);
+  if (!(isNum(co.mu)  && co.mu  > 0) || S.re.muLocked)  water.push(`${mu} Pa·s`);
   const Re_crit = isNum(co.Re_crit) && co.Re_crit > 0 ? co.Re_crit : RE_CRIT_DEFAULT;
   const Uavg_crit = (Re_crit * mu) / (rho * D_si);
   const Qcrit_si  = Uavg_crit * A;
   const qcrit_txt = sciM3s(qFromSI(Qcrit_si, ci.Q_unit, co.rhoFlow ?? UNKNOWN.flow), ci.Q_unit);
-  return `If flow rate is below ${qcrit_txt}, flow becomes laminar at critical Re = ${Math.trunc(Re_crit)}.`;
+  return `If flow rate is below ${qcrit_txt}, flow becomes laminar at critical Re = ${Math.trunc(Re_crit)}`
+    + (water.length ? ` (water assumed: ${water.join(", ")}).` : ".");
 }
 
 /* The flow at which the regime flips, in the user's flow unit. Needed by the
@@ -7039,7 +7044,7 @@ function reportHTML(){
     ${a.warnTurb ? `<p><b>Turndown.</b> ${esc(a.warnTurb)} Below that flow the fastest-element factor changes from 1.2 to 2.0: at the same flow that is a <b>67 % higher</b> maximum velocity and a credited residence time of <b>60 %</b> of the turbulent figure — a 40 % reduction, not a halving — and the temperature required to deliver the same lethality rises accordingly. Where the flow falls as well, both effects apply together. <b>This schedule does not apply below that flow.</b> If the line is operated over a turndown range that crosses it, a separate schedule is required for the laminar range, or the schedule must be written on the laminar assumption throughout.</p>` : ""}
     <p>Table 2 sets out every intermediate quantity in the order it is computed, so that the schedule can be re-derived by hand from the inputs. The sensitivity of the required temperature to each input is shown in Figure 3: the schedule is most sensitive to the quantities with the widest spread there, and those are the ones whose measurement and control deserve the most attention on the line.</p>
     ${co.regimeBasis !== "reynolds" && co.regime === "Turbulent"
-      ? `<p><b>Outstanding.</b> The turbulent regime was selected rather than determined. Until a density and viscosity are entered and a Reynolds number computed, the residence time credited by this schedule rests on an assumption made in the favourable direction, and the record is issued as pending.</p>` : ""}`);
+      ? `<p><b>${a.verdict.state === "pending" ? "Outstanding" : "Assumption"}.</b> The turbulent regime was selected rather than determined. Until a density and viscosity are entered and a Reynolds number computed, the residence time credited by this schedule rests on an assumption made in the favourable direction${a.verdict.state === "pending" ? ", and the record is issued as pending" : ""}.</p>` : ""}`);
 
   h += sec(5, "Acceptance criteria and findings", `
     <p>The criterion is the <b>scheduled process itself</b>: the delivery of ${Fname} = ${fDisp()} ${esc(tFu())} on the fastest-moving element of product in the holding tube. The exit temperature and the residence time are the outputs of that requirement, not independent criteria. Everything else listed below either supports the calculation or is reported alongside it.</p>
