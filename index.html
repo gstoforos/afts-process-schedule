@@ -1906,10 +1906,9 @@ const FO_PAIR = { "°C": { Tref: 121.11111, z: 10.0 }, "°F": { Tref: 250.0, z: 
 
 /* "Unknown" fallbacks, with the wording the desktop module shows beside them. */
 const UNKNOWN = {
-  rho:  { v: 997,   u: "kg/m³", msg: "Assuming water density at 25 °C: 997 kg/m³" },
+  rho:  { v: 1000,  u: "kg/m³", msg: "Assuming water density: 1000 kg/m³" },
   mu:   { v: 0.001, u: "Pa·s",  msg: "Assuming water viscosity at 25 °C: 0.001 Pa·s (≈1.0 cP)" },
-  /* the kg/h→m³/s fallback is 1000, not 997 — a different default for a
-     different purpose, and the module keeps them apart on purpose */
+  /* the density of a kg/h flow, the same water value */
   flow: 1000,
 };
 
@@ -2544,7 +2543,7 @@ function core(v){
 /* The critical-flow advisory, transcribed from _turbulence_warning_text. It is
    produced ONLY when the flow actually came out turbulent: telling someone
    already in laminar flow the flow below which it becomes laminar is noise.
-   The ρ, μ and Re_crit fallbacks are the module's — 997, 0.001 and 4000 —
+   The ρ, μ and Re_crit fallbacks are the module's — 1000, 0.001 and 4000 —
    which is what makes the sentence printable even when the Reynolds box was
    never ticked and the regime was chosen by hand. A limit worked with water
    says so: it is not a property of the product. */
@@ -2582,12 +2581,12 @@ function criticalFlowUser(ci, co, rhoFlow){
 /* ── 5. ANALYSIS ──────────────────────────────────────────────────────── */
 
 /* Reynolds density, in kg/m³. Transcription of _get_reynolds_density:
-   returns null when the Reynolds box is off, 997 when "Unknown" locked the
+   returns null when the Reynolds box is off, 1000 when "Unknown" locked the
    field, and otherwise the entered value converted from its unit.
    g/L × 1 is correct and not a missing conversion: 1 g/L is 1 kg/m³. */
 function reDensity(){
   if (!S.re.on) return null;
-  if (S.re.rhoLocked) return 997.0;
+  if (S.re.rhoLocked) return UNKNOWN.rho.v;
   const rho = num(S.re.rho);
   if (rho === null) return null;
   if (S.re.rho_u === "g/cm³") return rho * 1000.0;
@@ -2609,9 +2608,7 @@ function reViscosity(){
 const flowRhoPanelShown = () => S.in.Q_u === "kg/h" && !(reDensity() > 0);
 
 /* Density for the kg/h ↔ m³/s conversion. Transcription of _get_flow_density:
-   the Reynolds density wins; then the panel's own value; then 1000. Note the
-   fallback here is 1000 and the Reynolds "Unknown" is 997 — two different
-   defaults for two different jobs, and the module keeps them apart.
+   the Reynolds density wins; then the panel's own value; then 1000.
 
    THE TYPED DENSITY COUNTS WHETHER ITS BOX IS ON SCREEN OR NOT. It used to
    count only while the flow stood in kg/h. In L/h the answer was then 1000,
@@ -3730,7 +3727,7 @@ function unlockRho(){ S.ui.calculated = false; S.re.rhoLocked = false; S.re.rho 
 function unlockMu(){  S.ui.calculated = false; S.re.muLocked  = false; S.re.mu  = ""; renderRail(); render(); }
 
 /* _on_flow_rho_unit_change. Same idea for the kg/h conversion density, with
-   the module's own fallback of 1000 rather than 997. */
+   the module's own fallback of 1000. */
 function setFlowRhoUnit(u){
   S.ui.calculated = false;   /* any edit invalidates the last answer */
   if (!can("data")){ openLic("buy"); renderRail(); return; }
@@ -7742,6 +7739,8 @@ function applyCase(d){
   DUOVR = Object.assign({}, d.duovr || {}); delete DUOVR.t; pairTdT();
   S.stations = d.stations || {};
   Object.assign(S.crit, d.crit || {});
+  /* a case saved with the earlier water density shows the one it is worked with */
+  if (S.re.rhoLocked){ S.re.rho = String(UNKNOWN.rho.v); S.re.rho_u = UNKNOWN.rho.u; }
   /* the operating range and the rows filed from it, in SI as they are kept */
   const r = d.range || {};
   if (SWEEPS[r.key])
