@@ -7673,10 +7673,13 @@ function caseBlob(){
            meta:S.meta, sys:S.sys, in:S.in, fo:S.fo, flowRho:S.flowRho, cf:S.cf,
            re:S.re, regime:S.regime, manualRegime:S.manualRegime,
            usys:USYS, duovr:DUOVR, calculated:!!S.ui.calculated,
-           stations:S.stations, crit:S.crit };
+           stations:S.stations, crit:S.crit, range:S.range };
 }
 function applyCase(d){
   if (!d || d.schema !== "afts.psched.case"){ alert("That file is not an AFTS Process Schedule case file."); return false; }
+  /* A CASE OPENS ON AN EMPTY PAGE. Laid over the case before it, it kept
+     whatever it did not name itself: the filed flow rates first of all. */
+  clearCase();
   Object.assign(S.meta, d.meta || {});
   S.sys = SYSTEMS.includes(d.sys) ? d.sys : SYSTEMS[0];
   Object.assign(S.in, d.in || {});
@@ -7690,6 +7693,11 @@ function applyCase(d){
   DUOVR = Object.assign({}, d.duovr || {}); delete DUOVR.t; pairTdT();
   S.stations = d.stations || {};
   Object.assign(S.crit, d.crit || {});
+  /* the operating range and the rows filed from it, in SI as they are kept */
+  const r = d.range || {};
+  if (SWEEPS[r.key])
+    S.range = { key:r.key, step:String(r.step ?? ""), stepU:String(r.stepU ?? ""), span:parseInt(r.span, 10) || 5,
+                picked:(Array.isArray(r.picked) ? r.picked : []).map(Number).filter(x => isFinite(x) && x > 0) };
   S.ui.calculated = d.calculated !== false;
   syncUnitChip(); saveUnits();
   bindMeta(); renderRail(); render();
