@@ -1386,7 +1386,7 @@ M1520 2510 c-286 -74 -514 -300 -592 -586 -30 -112 -30 -306 1 -418 74 -274
            size, in the same segmented pattern as the appearance control eight
            pixels to its right. -->
       <div class="seg" role="group" aria-label="Unit system" id="unitsys"
-        title="Sets every unit at once &mdash; results and input boxes together, and clears any single unit you had changed. Individual units can be changed again afterwards on the result itself.">
+        title="Sets every unit at once &mdash; results and input boxes together, and clears any single unit you had changed. Individual units can be changed again afterward on the result itself.">
         <button type="button" data-usys="US" aria-pressed="true"  onclick="setUnitSys('US', false)">US / Imperial</button>
         <button type="button" data-usys="SI" aria-pressed="false" onclick="setUnitSys('SI', false)">SI units</button>
       </div>
@@ -1713,7 +1713,7 @@ M1520 2510 c-286 -74 -514 -300 -592 -586 -30 -112 -30 -306 1 -418 74 -274
   <div class="modal-box">
     <div class="modal-head"><h3>Process Schedule — Aseptic / Continuous — access</h3><button class="x" onclick="closeModal('m_lic')">&times;</button></div>
     <div class="modal-body">
-      <p style="font-size:0.85rem;line-height:1.6;color:var(--text)">The same Process Schedule engine as AdvThermaLogic Pro, sold by the schedule instead of by the licence. The preview runs a worked example end to end so you can check the method before you pay.</p>
+      <p style="font-size:0.85rem;line-height:1.6;color:var(--text)">The same Process Schedule engine as AdvThermaLogic Pro, sold by the schedule instead of by the license. The preview runs a worked example end to end so you can check the method before you pay.</p>
       <p style="font-size:0.85rem;line-height:1.6;color:var(--muted);margin-top:6px"><b>You buy schedules, not months.</b> No subscription, no renewal date — one process schedule, billed straight through to the job.</p>
       <div class="tiers" id="lic_tiers"></div>
       <div class="field-hint" style="margin-top:16px;line-height:1.6">There is no key to type. Buy a schedule and the <b>licensed version opens from your account on advfood.tech</b> — same page, same engine, but it takes your own data and prints the record. Nothing to install, nothing to activate, nothing to lose when you change laptop.</div>
@@ -2077,7 +2077,7 @@ const TIERS = [
      the same schedule is one module of a suite that also does deviations,
      heat penetration, hold-tube design and the rest. The letter it prints here
      is the letter Pro prints; what Pro adds is everything around it. */
-  { id:"pro", name:"AdvThermaLogic Pro", price:"Per licence", per:"desktop · Windows",
+  { id:"pro", name:"AdvThermaLogic Pro", price:"Per license", per:"desktop · Windows",
     note:"The same engine, on your own machine, with no meter on it",
     li:["The same process schedule and the same process letter as this page",
         "Unlimited schedules — nothing counted, no session clock",
@@ -2088,7 +2088,7 @@ const TIERS = [
   /* Spans the whole row under the four plans: it is the answer to a different
      question, not a fifth price. */
   { id:"site", wide:true, name:"Site / OEM", price:"On application", per:"", note:"Ship it with the machine, or across a group",
-    li:["Unlimited use across the organisation","White-label or embedded build","Your own criteria built in","Process-authority review by AFTS"], no:[] },
+    li:["Unlimited use across the organization","White-label or embedded build","Your own criteria built in","Process-authority review by AFTS"], no:[] },
 ];
 
 /* ── 2. STATE ─────────────────────────────────────────────────────────── */
@@ -2907,7 +2907,7 @@ function buildChecks(a){
        a mandatory Reynolds entry. */
     else if (co.regime === "Turbulent")
       push("regime", "Flow regime determined",
-        `Turbulent has been selected by hand, without a Reynolds number. Turbulent flow gives U<sub>max</sub> = 1.2 × U<sub>avg</sub> against 2.0 for laminar — a longer credited residence time and therefore a LOWER required exit temperature. It is the favourable assumption, and it is not established until ρ and μ have been entered. Enter them, or state in the record how the regime was established`,
+        `Turbulent has been selected by hand, without a Reynolds number. Turbulent flow gives U<sub>max</sub> = 1.2 × U<sub>avg</sub> against 2.0 for laminar — a longer credited residence time and therefore a LOWER required exit temperature. It is the favorable assumption, and it is not established until ρ and μ have been entered. Enter them, or state in the record how the regime was established`,
         crit.requireReForTurbulent ? "caut" : "info", "assumed");
     else
       push("regime", "Flow regime determined",
@@ -2963,7 +2963,7 @@ function buildChecks(a){
   /* 8. Minimum preheater exit temperature — direct steam only, reported. */
   if (ci && ci.sys === "Direct Steam System" && co.T_preheater_C !== null)
     push("preheat", "Minimum preheater exit temperature",
-      `${fmt(schedT(co.T_preheater_C),0)} ${Tu()} — the hold-tube exit temperature less ten Fahrenheit degrees per one per cent of steam added (${fmt(ci.cfsteam_pct,1)} % → ${fmt(ci.cfsteam_pct*10,1)} °F). Reported as an operating requirement for the preheater, not as an acceptance criterion for the schedule`,
+      `${fmt(schedT(co.T_preheater_C),0)} ${Tu()} — the hold-tube exit temperature less ten Fahrenheit degrees per one percent of steam added (${fmt(ci.cfsteam_pct,1)} % → ${fmt(ci.cfsteam_pct*10,1)} °F). Reported as an operating requirement for the preheater, not as an acceptance criterion for the schedule`,
       "info", `${fmt(schedT(co.T_preheater_C),0)} ${Tu()}`);
 
   /* 9. Laminar turndown, when the flow came out turbulent. */
@@ -3489,7 +3489,7 @@ function systemSchematic(){
   }
   if (has("flash")){
     g += `<line x1="${byId.flash.x}" y1="${yB-42}" x2="${byId.flash.x}" y2="${yB-10}" stroke="${C.ink}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
-    g += `<text x="${byId.flash.x}" y="${yB-48}" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="${C.muted}">VAPOUR OUT</text>`;
+    g += `<text x="${byId.flash.x}" y="${yB-48}" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="${C.muted}">VAPOR OUT</text>`;
   }
   /* the divert leg — where product goes when the exit temperature is not met */
   if (has("divert")){
@@ -3964,7 +3964,7 @@ function renderRail(){
   const lockNote = isExpired() ?
     `<div class="banner warn" style="margin-bottom:9px"><div><b>This session has ended.</b> The form is still yours and the engine still answers &mdash; the record, the process letter, the method and the case file are closed until you start another use.</div></div>` :
     can("data") || isLocked() ? "" :
-    `<div class="banner warn" style="margin-bottom:9px"><div><b>Preview.</b> The inputs are fixed on the worked example. A licence points the same engine at your own numbers and prints the record.</div></div>`;
+    `<div class="banner warn" style="margin-bottom:9px"><div><b>Preview.</b> The inputs are fixed on the worked example. A license points the same engine at your own numbers and prints the record.</div></div>`;
 
   /* The two groups whose bodies are built here rather than by renderForm(). */
   const body = {
@@ -4006,7 +4006,7 @@ function renderRail(){
       F.txt("meta.engTitle", "Title", "e.g. Food Process Engineer") +
       F.txt("meta.email", "E-mail", "name@company.com") +
       `<div class="subhead">Issued by</div>` +
-      F.txt("meta.byLine", "Organisation") +
+      F.txt("meta.byLine", "Organization") +
       F.txt("meta.byAddr", "Address / contact"),
   };
 
@@ -4725,7 +4725,7 @@ function schedTable(){
 
   if (c.rows.length > 1)
     h += `<div class="sched-meta no-print" style="margin-top:10px;padding-top:9px;border-top:1px dashed var(--border)">
-       <span><b>${c.rows.length - 1}</b> operating-range row${c.rows.length === 2 ? "" : "s"} filed with the schedule, ordered from the lowest ${esc((SWEEPS[c.swept]||SWEEPS.Q).lbl.toLowerCase())} upwards. Every one of them delivers the same ${S.fo ? "F₀" : "F"} and carries the same corrections and flow regime. They print on the letter and in the record; this line does not.</span>
+       <span><b>${c.rows.length - 1}</b> operating-range row${c.rows.length === 2 ? "" : "s"} filed with the schedule, ordered from the lowest ${esc((SWEEPS[c.swept]||SWEEPS.Q).lbl.toLowerCase())} upward. Every one of them delivers the same ${S.fo ? "F₀" : "F"} and carries the same corrections and flow regime. They print on the letter and in the record; this line does not.</span>
        <button class="btn btn-sm" id="btn_delsel" onclick="deleteSelectedRows()" disabled
                title="Remove every row you have ticked">Delete selected</button>
        <button class="btn btn-sm" onclick="clearRangePicks()"
@@ -5284,7 +5284,7 @@ function assumptionsPanel(){
           : "none applied") : D);
   h += r("Lethality credited", "holding tube only");
   h += r("Scheduled temperature", co ? `rounded up, whole ${esc(Tu())}` : D);
-  h += `<div class="rsub" style="margin-top:9px">No credit is taken for come-up, for the heater or for the cooling leg. A straight, unobstructed tube of constant bore with a fully developed profile is assumed; fittings, bends and slope are not modelled. Re is computed on the uncorrected flow. F, T<sub>ref</sub> and z are entered by the process authority and are checked against nothing.</div>`;
+  h += `<div class="rsub" style="margin-top:9px">No credit is taken for come-up, for the heater or for the cooling leg. A straight, unobstructed tube of constant bore with a fully developed profile is assumed; fittings, bends and slope are not modeled. Re is computed on the uncorrected flow. F, T<sub>ref</sub> and z are entered by the process authority and are checked against nothing.</div>`;
   h += `<details class="disc" style="margin-top:10px">
       <summary style="padding:7px 10px;font-size:0.755rem">Working hydraulics</summary>
       <div class="disc-body" style="padding:6px 10px 8px">${hydraulicsPanel()}</div></details>`;
@@ -5455,8 +5455,8 @@ function reportBody(){
   return can("report") ? reportHTML()
     : `<div class="gate"><div class="gate-inner">${reportHTML()}</div>
        <div class="gate-ov"><h4>The process schedule record is licensed</h4>
-         <p>Everything behind this veil is generated from the analysis you can already see on screen. A licence unlocks it for your own schedule, prints it to PDF and saves the case file.</p>
-         <button class="btn btn-pri" onclick="closeModal('m_report');openLic('buy')">See licences</button></div></div>`;
+         <p>Everything behind this veil is generated from the analysis you can already see on screen. A license unlocks it for your own schedule, prints it to PDF and saves the case file.</p>
+         <button class="btn btn-pri" onclick="closeModal('m_report');openLic('buy')">See licenses</button></div></div>`;
 }
 function openReport(){
   if (!shown()){ alert("Please press ‘Calculate Process’ first."); return; }
@@ -5806,7 +5806,7 @@ const LETTER_FIELDS = [
   { grp:"Signed by" },
   { k:"eng",      lbl:"Process authority",      ph:"the person who establishes the process" },
   { k:"engTitle", lbl:"Title",                  ph:"" },
-  { k:"byLine",   lbl:"Organisation",           ph:"" },
+  { k:"byLine",   lbl:"Organization",           ph:"" },
   { k:"email",    lbl:"E-mail",                 ph:"" },
   { k:"phone",    lbl:"Phone",                  ph:"" },
   { k:"dates",    lbl:"Date",                   ph:"" }
@@ -5921,8 +5921,8 @@ function letterBody(){
   return can("report") ? letterHTML()
     : `<div class="gate"><div class="gate-inner">${letterHTML()}</div>
        <div class="gate-ov"><h4>The process letter is licensed</h4>
-         <p>It is generated from the schedule you can already see on screen. A licence unlocks it for your own numbers and prints it to PDF.</p>
-         <button class="btn btn-pri" onclick="closeModal('m_letter');openLic('buy')">See licences</button></div></div>`;
+         <p>It is generated from the schedule you can already see on screen. A license unlocks it for your own numbers and prints it to PDF.</p>
+         <button class="btn btn-pri" onclick="closeModal('m_letter');openLic('buy')">See licenses</button></div></div>`;
 }
 function openLetter(){
   if (!shown()){ alert("Please press ‘Calculate Process’ first."); return; }
@@ -6920,8 +6920,8 @@ function methodBody(){
     : `<div class="gate"><div class="gate-inner">${methodShape()}</div>
        <div class="gate-ov"><div class="gate-stamp">Preview</div><h4>The method is licensed</h4>
          <p>Behind this veil: the nomenclature, what the schedule is written on, the velocity profile and the flow-regime correction, both ways of combining the expansion corrections, the derivation of the required exit temperature, the preheater rule, the regulatory position and the numerical conventions.</p>
-         <p>The <b>calculation trace</b> under the operating curve is open in the preview, so every number on screen can still be checked line by line against the arithmetic. A licence opens the reasoning behind it, and writes the same into the process schedule record.</p>
-         <button class="btn btn-pri" onclick="closeModal('m_method');openLic('buy')">See licences</button></div></div>`;
+         <p>The <b>calculation trace</b> under the operating curve is open in the preview, so every number on screen can still be checked line by line against the arithmetic. A license opens the reasoning behind it, and writes the same into the process schedule record.</p>
+         <button class="btn btn-pri" onclick="closeModal('m_method');openLic('buy')">See licenses</button></div></div>`;
 }
 function openMethod(){
   document.getElementById("method_body").innerHTML = methodBody();
@@ -7010,11 +7010,11 @@ function reportHTML(){
       : `<p>Instrument tags have not been recorded against the stations on this system. They are not required for the schedule, which is established by the calculation set out below; they may be added to this record whenever the installation they refer to is known.</p>`}
 
     <h3>3.2 Flow regime and the fastest-moving element</h3>
-    <p>The residence time of the fastest element is the tube length divided by the maximum velocity, and the ratio of maximum to mean velocity depends on the flow regime. For fully developed laminar flow the profile is parabolic and the centreline velocity is twice the mean; for turbulent flow the profile is blunt and a factor of 1.2 is applied. This analysis uses ${fmt(co.profile_factor,1)} × the mean velocity, for ${esc(co.regime.toLowerCase())} flow.</p>
+    <p>The residence time of the fastest element is the tube length divided by the maximum velocity, and the ratio of maximum to mean velocity depends on the flow regime. For fully developed laminar flow the profile is parabolic and the centerline velocity is twice the mean; for turbulent flow the profile is blunt and a factor of 1.2 is applied. This analysis uses ${fmt(co.profile_factor,1)} × the mean velocity, for ${esc(co.regime.toLowerCase())} flow.</p>
     ${co.regimeBasis === "reynolds"
-      ? `<p>The regime was determined from the Reynolds number. With a density of ${fmt(co.rho,1)} kg/m³ and a viscosity of ${fmt(co.mu,5)} Pa·s, the Reynolds number at the operating flow is <b>${fmt(co.Re,0)}</b>, against a critical Reynolds number of ${fmt(co.Re_crit,0)} — placing the flow in the ${esc(co.regime.toLowerCase())} regime. The Reynolds number is computed on the <b>uncorrected</b> flow rate: expansion corrections raise the hold-tube flow, and using the raised figure would push a borderline case towards turbulent, which is the regime that awards the longer residence time. The lower figure is the conservative one and is the one used.</p>`
+      ? `<p>The regime was determined from the Reynolds number. With a density of ${fmt(co.rho,1)} kg/m³ and a viscosity of ${fmt(co.mu,5)} Pa·s, the Reynolds number at the operating flow is <b>${fmt(co.Re,0)}</b>, against a critical Reynolds number of ${fmt(co.Re_crit,0)} — placing the flow in the ${esc(co.regime.toLowerCase())} regime. The Reynolds number is computed on the <b>uncorrected</b> flow rate: expansion corrections raise the hold-tube flow, and using the raised figure would push a borderline case toward turbulent, which is the regime that awards the longer residence time. The lower figure is the conservative one and is the one used.</p>`
       : `<p>No Reynolds number was computed for this schedule; the regime was ${esc(co.regime.toLowerCase())} by selection. ${co.regime === "Turbulent"
-          ? `This is recorded as an assumption and not as a determination. Turbulent flow awards a factor of 1.2 against the laminar 2.0, which lengthens the credited residence time and lowers the required exit temperature — the favourable direction. The basis on which the regime was established must be stated with this record.`
+          ? `This is recorded as an assumption and not as a determination. Turbulent flow awards a factor of 1.2 against the laminar 2.0, which lengthens the credited residence time and lowers the required exit temperature — the favorable direction. The basis on which the regime was established must be stated with this record.`
           : `Laminar is the conservative branch: it awards the shortest credited residence time and therefore the highest required temperature, so the schedule is not overstated by the assumption. It is nonetheless recorded as an assumption.`}</p>`}
     <p>The critical Reynolds number of ${fmt(co.Re_crit ?? RE_CRIT_DEFAULT, 0)} is this study's own value. No food-safety regulation prescribes one, and it is stated here so that it can be reviewed.</p>
 
@@ -7034,7 +7034,7 @@ function reportHTML(){
     <p style="font-family:var(--mono);font-size:0.82rem;margin:8px 0 10px">T = T<sub>ref</sub> + z · log<sub>10</sub>(F / t)</p>
     <p>Temperatures are held in degrees Celsius internally and converted only for display. The reference temperature converts as an absolute temperature, with the 32° offset; the z-value converts as a temperature <b>difference</b>, where a difference of 1 °C is a difference of 1.8 °F and there is no offset. The two conversions are kept separate throughout, because conflating them is the most common numerical error in thermal process software and it does not announce itself.</p>
     <p>The resulting temperature is rounded <b>up</b> to a whole ${esc(TU)}. It is a required minimum; rounding a required minimum to the nearest degree, or down, would issue a schedule that the calculation does not support.</p>
-    ${direct ? `<p>The minimum preheater exit temperature is taken as the hold-tube exit temperature less ten Fahrenheit degrees for each one per cent of steam added — ${fmt(ci.cfsteam_pct,1)} % giving ${fmt(ci.cfsteam_pct*10,1)} °F. This is an operating requirement on the preheating step so that the injector delivers the hold-tube temperature; it is not itself an acceptance criterion for the schedule.</p>` : ""}`);
+    ${direct ? `<p>The minimum preheater exit temperature is taken as the hold-tube exit temperature less ten Fahrenheit degrees for each one percent of steam added — ${fmt(ci.cfsteam_pct,1)} % giving ${fmt(ci.cfsteam_pct*10,1)} °F. This is an operating requirement on the preheating step so that the injector delivers the hold-tube temperature; it is not itself an acceptance criterion for the schedule.</p>` : ""}`);
 
   h += sec(4, "Results and discussion", `
     <p>At the maximum flow rate of ${esc(sciM3sVal(ci.Q, ci.Q_unit))} ${esc(ci.Q_unit)} the mean velocity in the holding tube is ${fmt(co.U_avg,4)} m/s. Applying the ${esc(co.regime.toLowerCase())} fastest-element factor of ${fmt(co.profile_factor,1)} gives a maximum velocity of ${fmt(co.U_max,4)} m/s and a residence time on the fastest element of <b>${fmt(t2u(co.t_s),2)} ${esc(tU)}</b>.</p>
@@ -7042,7 +7042,7 @@ function reportHTML(){
     ${a.warnTurb ? `<p><b>Turndown.</b> ${esc(a.warnTurb)} Below that flow the fastest-element factor changes from 1.2 to 2.0: at the same flow that is a <b>67 % higher</b> maximum velocity and a credited residence time of <b>60 %</b> of the turbulent figure — a 40 % reduction, not a halving — and the temperature required to deliver the same lethality rises accordingly. Where the flow falls as well, both effects apply together. <b>This schedule does not apply below that flow.</b> If the line is operated over a turndown range that crosses it, a separate schedule is required for the laminar range, or the schedule must be written on the laminar assumption throughout.</p>` : ""}
     <p>Table 2 sets out every intermediate quantity in the order it is computed, so that the schedule can be re-derived by hand from the inputs. The sensitivity of the required temperature to each input is shown in Figure 3: the schedule is most sensitive to the quantities with the widest spread there, and those are the ones whose measurement and control deserve the most attention on the line.</p>
     ${co.regimeBasis !== "reynolds" && co.regime === "Turbulent"
-      ? `<p><b>${a.verdict.state === "pending" ? "Outstanding" : "Assumption"}.</b> The turbulent regime was selected rather than determined. Until a density and viscosity are entered and a Reynolds number computed, the residence time credited by this schedule rests on an assumption made in the favourable direction${a.verdict.state === "pending" ? ", and the record is issued as pending" : ""}.</p>` : ""}`);
+      ? `<p><b>${a.verdict.state === "pending" ? "Outstanding" : "Assumption"}.</b> The turbulent regime was selected rather than determined. Until a density and viscosity are entered and a Reynolds number computed, the residence time credited by this schedule rests on an assumption made in the favorable direction${a.verdict.state === "pending" ? ", and the record is issued as pending" : ""}.</p>` : ""}`);
 
   h += sec(5, "Acceptance criteria and findings", `
     <p>The criterion is the <b>scheduled process itself</b>: the delivery of ${Fname} = ${fDisp()} ${esc(tFu())} on the fastest-moving element of product in the holding tube. The exit temperature and the residence time are the outputs of that requirement, not independent criteria. Everything else listed below either supports the calculation or is reported alongside it.</p>
@@ -7198,7 +7198,7 @@ function reportAppendices(){
     <div class="note">Insert the piping and instrumentation drawing for the system under schedule, together with the instrument calibration certificates for the hold-tube exit temperature sensor and the flow diversion valve.</div>
 
     <h3>Appendix C. Basis and limitations</h3>
-    <div class="note">This schedule is established by calculation from the inputs in Appendix A. It assumes a fully developed velocity profile in a straight, unobstructed holding tube of constant bore, with no back-mixing and no heat loss along its length. Fittings, bends, expansions and any upward slope are not modelled. A holding tube that does not meet those conditions delivers a residence-time distribution the calculation does not describe, and the schedule should then be confirmed by a residence-time distribution study. The analysis does not evaluate the control system's diversion logic, and it does not establish the product's thermal resistance — the F-value, reference temperature and z-value are entered by the process authority and are checked against nothing.</div>
+    <div class="note">This schedule is established by calculation from the inputs in Appendix A. It assumes a fully developed velocity profile in a straight, unobstructed holding tube of constant bore, with no back-mixing and no heat loss along its length. Fittings, bends, expansions and any upward slope are not modeled. A holding tube that does not meet those conditions delivers a residence-time distribution the calculation does not describe, and the schedule should then be confirmed by a residence-time distribution study. The analysis does not evaluate the control system's diversion logic, and it does not establish the product's thermal resistance — the F-value, reference temperature and z-value are entered by the process authority and are checked against nothing.</div>
     <div class="note">Computed by ${esc(issuerL())} · Process Schedule v${VERSION} · engine transcribed from the AdvThermaLogic Pro Process Schedule module and identical in the preview and licensed builds.</div>
   </div>`;
 }
@@ -7213,7 +7213,7 @@ function methodHTML(){
       <li><b>Q&prime;</b> — corrected hold-tube flow, Q × CF<sub>therm</sub> × CF<sub>steam</sub></li>
       <li><b>L</b>, <b>ID</b> — holding-tube length and internal diameter</li>
       <li><b>u<sub>avg</sub></b> — average (bulk) velocity, Q/A</li>
-      <li><b>u<sub>max</sub></b> — velocity of the <b>fastest-moving particle</b>, on the geometrical centreline</li>
+      <li><b>u<sub>max</sub></b> — velocity of the <b>fastest-moving particle</b>, on the geometrical centerline</li>
       <li><b>CF</b> — flow-regime correction factor: <b>2.0</b> laminar, <b>1.2</b> turbulent</li>
       <li><b>CF<sub>therm</sub></b> — thermal expansion correction, ρ<sub>fm</sub>/ρ<sub>ht</sub></li>
       <li><b>CF<sub>steam</sub></b> — steam volumetric expansion correction (direct steam only)</li>
@@ -7231,10 +7231,10 @@ function methodHTML(){
     <p class="src">The AFTS guide writes the same thing as one line,
     u<sub>max</sub> = u<sub>avg</sub> × CF × CF<sub>therm</sub> × CF<sub>steam</sub>,
     with u<sub>avg</sub> taken on the metered flow. It is the identical product;
-    the tool factorises it so that <b>Q&prime;</b> — the corrected hold-tube flow —
+    the tool factorizes it so that <b>Q&prime;</b> — the corrected hold-tube flow —
     is a quantity you can see, because it is the one the residence time is
     actually computed on and the one the record quotes.</p>
-    <p>In <b>laminar</b> flow the fluid particle travelling at the geometrical centre of the holding tube moves significantly faster than the average fluid velocity, and <b>CF = 2.0</b>. In <b>turbulent</b> flow the velocity distribution is more uniform across the cross-section of the tube, and <b>CF = 1.2</b>. Designing on laminar conditions is the most conservative, worst-case basis, which is why this tool falls back to it wherever the regime has not been established.</p>
+    <p>In <b>laminar</b> flow the fluid particle traveling at the geometrical center of the holding tube moves significantly faster than the average fluid velocity, and <b>CF = 2.0</b>. In <b>turbulent</b> flow the velocity distribution is more uniform across the cross-section of the tube, and <b>CF = 1.2</b>. Designing on laminar conditions is the most conservative, worst-case basis, which is why this tool falls back to it wherever the regime has not been established.</p>
 
     <h4>Reynolds number and the flow regime</h4>
     <p>N<sub>Re</sub> is the dimensionless value used to determine whether the product flow inside the holding tube is laminar or turbulent:</p>
@@ -7244,7 +7244,7 @@ function methodHTML(){
       <li><b>N<sub>Re</sub> &gt; 4000</b> → turbulent flow — velocity distribution more uniform, <b>CF = 1.2</b></li>
     </ul>
     <p>The transition zone is ignored for food-safety purposes: the entire region below N<sub>Re</sub> = 4000 is treated as laminar flow. The critical value is yours to set, and the record prints it as the study&rsquo;s own.</p>
-    <p>N<sub>Re</sub> here is computed on the <b>uncorrected</b> flow. The expansion corrections raise the hold-tube flow; using the raised figure would push a borderline case towards turbulent, which is the regime that awards the longer residence time. The lower figure is the conservative one.</p>
+    <p>N<sub>Re</sub> here is computed on the <b>uncorrected</b> flow. The expansion corrections raise the hold-tube flow; using the raised figure would push a borderline case toward turbulent, which is the regime that awards the longer residence time. The lower figure is the conservative one.</p>
 
     <h4>Thermal and steam volumetric expansion — applied to Q</h4>
     <p>Both corrections are applied to the <b>flow rate</b>, giving Q&prime;, and it is through Q&prime; that they reach the answer: a higher hold-tube flow gives a higher u<sub>avg</sub>, therefore a higher <b>u<sub>max</sub></b>, therefore a <b>shorter residence time</b> and a higher required exit temperature. It follows that leaving a real expansion out is the non-conservative direction, not the safe one.</p>
@@ -7267,7 +7267,7 @@ function methodHTML(){
     <p><b>The result is rounded up</b> — two decimals on screen, a whole degree on the schedule and in the record. It is a required minimum; rounding a required minimum to the nearest degree issues a schedule the calculation does not support.</p>
 
     <h4>Minimum preheater exit temperature — direct steam only</h4>
-    <p>The hold-tube exit temperature less ten Fahrenheit degrees for each one per cent of steam added. It is an operating requirement on the preheating step, so that the injector arrives at the hold-tube temperature; it is not an acceptance criterion for the schedule, and it is reported separately.</p>
+    <p>The hold-tube exit temperature less ten Fahrenheit degrees for each one percent of steam added. It is an operating requirement on the preheating step, so that the injector arrives at the hold-tube temperature; it is not an acceptance criterion for the schedule, and it is reported separately.</p>
 
     <h4>The regulatory position</h4>
     <p><b>The numeric values in this tool are defaults, not requirements.</b> No food-safety regulation prescribes a critical Reynolds number, a correction factor or an expansion allowance. What the regulations require is different in kind: that the scheduled process is established by a competent processing authority, that it is delivered to every particle of product, that deviations are diverted rather than forwarded, and that the records are retained. The references in the topbar open those texts; nothing numeric in this tool is taken from them.</p>
@@ -7275,7 +7275,7 @@ function methodHTML(){
     <h4>What this tool does not do</h4>
     <ul>
       <li>It does not establish a scheduled process on its own, and it is not a substitute for a process authority. F, T<sub>ref</sub> and z are entered and are checked against nothing.</li>
-      <li>It does not validate the holding tube. It assumes a straight, unobstructed tube of constant bore with a fully developed profile, no back-mixing and no heat loss. Fittings, bends and slope are not modelled; where they matter, a residence-time distribution study is the answer.</li>
+      <li>It does not validate the holding tube. It assumes a straight, unobstructed tube of constant bore with a fully developed profile, no back-mixing and no heat loss. Fittings, bends and slope are not modeled; where they matter, a residence-time distribution study is the answer.</li>
       <li>It does not evaluate the control system&rsquo;s diversion logic — it records which instrument governs so the schedule can be read against it.</li>
       <li>It does not extrapolate and it does not infer. Every limit in the output was entered as an input.</li>
     </ul>
@@ -7416,7 +7416,7 @@ function expireSession(){
    it; one block cannot fail to parse independently of itself. */
 
 function licFault(where, err){
-  var msg = "Licence check failed " + where + ": " +
+  var msg = "License check failed " + where + ": " +
             ((err && err.message) ? err.message : String(err));
   try { console.log("AFTS —", msg); } catch(e){}
   try {
