@@ -3949,12 +3949,12 @@ function calculateProcess(){
   }
   render();
   if (R && R.missing && R.missing.length){
-    banner("warn", `<b>Missing Input</b> — ${R.missing.map(m => esc(m.replace(/:$/,""))).join(", ")}.`);
+    banner("warn", `<b>Missing Input</b> — ${R.missing.map(m => esc(m.replace(/:$/,""))).join(", ")}.`, true);
     return;
   }
-  if (R && R.incomplete){ banner("warn", `<b>Reynolds inputs missing</b> — ${esc(R.incomplete)}. Enter them, or choose “Unknown”.`); return; }
-  if (R && R.err){ banner("err", `<b>Invalid input</b> — ${esc(R.err)}`); return; }
-  if (R && R.co) banner("info", `Solved. Required hold-tube exit temperature <b>${fmt(schedT(R.co.T_C),0)} ${Tu()}</b>, held for <b>${fmt(t2u(R.co.t_s),2)} ${tu()}</b> on the fastest-moving element.`);
+  if (R && R.incomplete){ banner("warn", `<b>Reynolds inputs missing</b> — ${esc(R.incomplete)}. Enter them, or choose “Unknown”.`, true); return; }
+  if (R && R.err){ banner("err", `<b>Invalid input</b> — ${esc(R.err)}`, true); return; }
+  if (R && R.co) banner("info", `Solved. Required hold-tube exit temperature <b>${fmt(schedT(R.co.T_C),0)} ${Tu()}</b>, held for <b>${fmt(t2u(R.co.t_s),2)} ${tu()}</b> on the fastest-moving element.`, true);
 }
 
 function renderRail(){
@@ -7813,6 +7813,7 @@ function clearCase(){
   S.meta.dates = todayLong();
   S.ui.calculated = false;
   SCHED_SEL = [];
+  BANNERS = BANNERS.filter(b => !b.calc);
 }
 
 /* reset_fields. Clears the six entries, restores the module's own defaults —
@@ -7871,9 +7872,18 @@ function showDecNotice(){
   paintBanners();
 }
 
-let BANNERS = [];
-function banner(kind, html){ BANNERS = [{ kind, html }]; paintBanners(); setTimeout(() => { BANNERS = []; paintBanners(); }, 12000); }
+let BANNERS = [], BANNER_T = 0;
+/* calc: the message is about the press of Calculate, the answer or the refusal.
+   It goes with the first edit: "Solved ... 280 °F" stood for up to 12 seconds
+   over entries that had changed. Each message has its own 12 seconds; the clock
+   of the one before used to take the new one away early. */
+function banner(kind, html, calc){
+  BANNERS = [{ kind, html, calc }]; paintBanners();
+  clearTimeout(BANNER_T);
+  BANNER_T = setTimeout(() => { BANNERS = []; paintBanners(); }, 12000);
+}
 function paintBanners(){
+  BANNERS = BANNERS.filter(b => !b.calc || S.ui.calculated);
   const el = document.getElementById("banners");
   if (el) el.innerHTML = BANNERS.map(b => `<div class="banner ${b.kind}"><div>${b.html}</div></div>`).join("");
 }
